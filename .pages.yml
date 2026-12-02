@@ -1,0 +1,105 @@
+# Configuración de Pages CMS (app.pagescms.org) para el sitio de muebles.
+media:
+  input: fotos
+  output: /muebles/fotos
+  categories: [image, video]
+  rename: safe
+
+content:
+  - name: muebles
+    label: Muebles
+    type: file
+    path: datos/proyectos.json
+    fields:
+      - name: proyectos
+        label: Proyectos
+        type: object
+        list: true
+        description: El orden de esta lista es el orden de la portada. Arrastra un proyecto para moverlo.
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: slug
+            label: Identificador
+            type: string
+            required: true
+            description: 'Va en el link del proyecto. Solo minúsculas, números y guiones, sin espacios ni tildes. Ej: mesa-de-centro. No lo cambies después de mandar el link.'
+          - name: publicado
+            label: Publicado
+            type: boolean
+            default: true
+            description: Desmárcalo para ocultar el proyecto sin borrarlo.
+          - name: anio
+            label: Año
+            type: number
+            required: true
+          - name: resumen
+            label: Resumen para la tarjeta
+            type: text
+            required: true
+            description: Una o dos frases. Es lo que se lee en la portada, bajo la foto.
+          - name: portada
+            label: Foto de portada
+            type: image
+            required: true
+            description: Se recorta en 4:3. JPG de menos de 400 KB y unos 1200 px de ancho.
+          - name: preview
+            label: Loop al pasar el cursor
+            type: file
+            options:
+              extensions: [mp4, webm]
+            description: Opcional. Video mudo de pocos segundos y menos de 3 MB.
+          - name: titular
+            label: Titular de la ficha
+            type: string
+            description: Frase grande bajo el modelo 3D.
+          - name: descripcion
+            label: Descripción
+            type: text
+            description: Deja una línea en blanco para separar párrafos.
+          - name: medidas
+            label: Medidas (mm)
+            type: object
+            fields:
+              - name: ancho
+                label: Ancho
+                type: number
+              - name: alto
+                label: Alto
+                type: number
+              - name: fondo
+                label: Fondo
+                type: number
+          - name: modelo
+            label: Modelo 3D
+            type: string
+            description: 'Ruta del modelo, ej: assets/modelos/mesa-de-centro.json. Lo genera Claude desde el Taller. Si lo dejas vacío, la ficha muestra la foto de portada.'
+          - name: acabados
+            label: Acabados del modelo 3D
+            type: object
+            list: true
+            description: El primero es el que se ve al abrir. Si dejas uno solo, no aparece el selector.
+            fields:
+              - name: nombre
+                label: Nombre
+                type: string
+              - name: color
+                label: Color (hex)
+                type: string
+                description: 'Ej: #9a6036'
+          - name: fotos
+            label: Fotos del mueble terminado
+            type: image
+            list: true
+            description: JPG de menos de 600 KB y unos 2000 px de ancho. Se muestran en este orden.
+          - name: video
+            label: Video
+            type: file
+            options:
+              extensions: [mp4, webm]
+            description: Opcional. Se reproduce en loop, mudo, sobre las fotos.
+          - name: video_texto
+            label: Texto bajo el video
+            type: string

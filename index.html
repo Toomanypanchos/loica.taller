@@ -7,118 +7,123 @@
 <meta name="description" content="Muebles a medida en terciado, diseñados y construidos por Pancho Cabrera.">
 <meta property="og:title" content="Muebles · Pancho Cabrera">
 <meta property="og:description" content="Muebles a medida en terciado. Cada proyecto se puede recorrer en 3D.">
-<meta property="og:image" content="https://toomanypanchos.github.io/muebles/fotos/gabinete-hongos/tres-cuartos-s.jpg">
+<meta property="og:image" content="https://toomanypanchos.github.io/muebles/fotos/gabinete-hongos/tres-cuartos.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")</script>
 <style>
-:root{--bg:#efe9df;--bg2:#e4dbcd;--ink:#1f1b16;--mute:#6e6457;--line:rgba(31,27,22,.14);--wood:#b07a45;
-  --f:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
-body{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
-.page{max-width:1280px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:max(22px,env(safe-area-inset-top)) 0 0;font-size:14px}
-header .me{font-weight:600;letter-spacing:.01em}
-header a,.foot a{color:var(--mute);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-header a:hover,.foot a:hover{color:var(--ink)}
-.intro{padding:clamp(56px,11vw,150px) 0 clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-h1{font-size:clamp(44px,8.4vw,118px);line-height:.92;letter-spacing:-.045em;margin:0;font-weight:700;text-wrap:balance}
-.intro p{margin:0;max-width:40ch;color:var(--mute);font-size:17px}
-.count{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between}
-/* proyectos */
-.obra{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:clamp(28px,4vw,48px) 0 clamp(48px,7vw,96px);border-top:1px solid var(--line);align-items:center}
-.obra:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
-.obra:nth-of-type(even) .stage{order:2}
-.stage{position:relative;display:block;aspect-ratio:16/11;border-radius:22px;overflow:hidden;
-  background:radial-gradient(110% 85% at 50% 40%,#f9f5ee 0%,#efe8dd 55%,#e2d8c8 100%);text-decoration:none}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s}
-.stage.ok canvas{opacity:1}
-.stage .n{position:absolute;left:20px;top:16px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute);letter-spacing:.06em}
-.stage .cta{position:absolute;right:16px;bottom:16px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;transform:translateY(6px);opacity:0;transition:.35s cubic-bezier(.2,.7,.2,1)}
-.stage:hover .cta,.stage:focus-visible .cta{opacity:1;transform:none}
-.stage.nogl::after{content:"Vista 3D no disponible en este navegador";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
-.info{display:flex;flex-direction:column;gap:18px}
-.info .kind{font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
-h2{font-size:clamp(28px,3.4vw,44px);line-height:1;letter-spacing:-.025em;margin:0;text-wrap:balance}
-.info p{margin:0;color:var(--mute);max-width:44ch}
-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:14px;border-top:1px solid var(--line);padding-top:16px}
-dt{color:var(--mute)}dd{margin:0;font-variant-numeric:tabular-nums}
-.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.thumbs img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:var(--bg2)}
-.go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding:6px 0 4px;min-height:40px}
-.go:hover{gap:14px}
-.go,.go:hover{transition:gap .25s}
-.proc{border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px}
-.proc h3{margin:0;font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-.proc p{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.35;letter-spacing:-.01em;max-width:34ch;text-wrap:pretty}
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mute)}
-@media (max-width:860px){
-  .intro{grid-template-columns:1fr;align-items:start}
-  .obra,.obra:nth-of-type(even){grid-template-columns:1fr}
-  .obra:nth-of-type(even) .stage{order:0}
-  .stage{aspect-ratio:4/3.4;border-radius:18px}
-  .stage .cta{opacity:1;transform:none}
-  .info{position:static}
-  .proc{grid-template-columns:1fr}
+/* Mismo lenguaje que el portafolio (toomanypanchos.github.io) */
+:root{--cream:#f4ece0;--paper:#fbf6ee;--red:#e53333;--ink:#1b1820;--mute:#4a4450;--line:#d9cdb8;--sand:#e9dfcf;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:max(16px,clamp(16px,3vw,48px),env(safe-area-inset-left),env(safe-area-inset-right));--spring:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--cream);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.55}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.04em;line-height:.92;margin:0}
+.ul{background-image:linear-gradient(currentColor,currentColor);background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .45s cubic-bezier(.65,0,.35,1)}
+.ul:hover{background-size:100% 2px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;font-size:15px}
+.pill.dark{background:var(--ink);color:var(--cream)}
+.spring{transition:transform .5s var(--spring),background-color .2s,color .2s}
+.spring:hover{transform:translateY(-3px) scale(1.03)}.spring:active{transform:scale(.97)}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:max(clamp(14px,2.4vw,28px),env(safe-area-inset-top)) clamp(14px,2.4vw,28px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand svg{color:var(--red)}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:20px 48px;align-items:end;padding-top:clamp(28px,6vw,88px)}
+.h1{font-size:clamp(56px,11vw,168px)}
+.lede{margin:0;max-width:34ch;font-size:clamp(17px,1.5vw,21px);color:#3a3540}
+.bar{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(28px,4vw,48px);padding-top:16px;border-top:2px solid var(--ink)}
+
+/* Tarjetas: portada + título, año y una descripción corta */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(28px,3vw,40px) 22px;margin-top:28px}
+.card{display:flex;flex-direction:column;gap:14px;border-radius:22px}
+.card-img{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--sand);isolation:isolate;transition:transform .6s cubic-bezier(.34,1.4,.64,1)}
+.card-img img,.card-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-img img{transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .5s}
+.card-img video{opacity:0;transition:opacity .4s}
+.card.playing .card-img video{opacity:1}
+.badge{position:absolute;left:14px;top:14px;z-index:1;background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 10px 5px}
+.card-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card-t{font-family:var(--disp);font-weight:700;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em;line-height:1.02}
+.card-y{color:var(--mute);flex:none}
+.card p{margin:-6px 0 0;font-size:16px;line-height:1.45;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch}
+.card-go{display:inline-flex;gap:8px;font-weight:600;font-size:15px;transition:gap .3s}
+@media (hover:hover){
+  .card:hover .card-img{transform:translateY(-6px) rotate(-.5deg)}
+  .card:hover .card-img img{transform:scale(1.05);filter:saturate(1.08)}
+  .card:hover .card-go{gap:14px}
+  .card:hover .card-go span:first-child{background-size:100% 2px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.empty{color:var(--mute)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-block:40px max(32px,env(safe-area-inset-bottom));margin-top:clamp(64px,9vw,120px)}
+
+.js-motion .card{opacity:0;transform:translateY(40px)}
+.js-motion .card.in{opacity:1;transform:none;transition:opacity .7s ease,transform .9s var(--spring);transition-delay:var(--d,0s)}
+@media (max-width:760px){.head{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="page">
-<header>
-  <span class="me">Pancho Cabrera</span>
-  <a href="https://toomanypanchos.github.io/">Portafolio ↗</a>
+<header class="top wrap">
+  <a href="https://toomanypanchos.github.io/" class="brand">
+    <svg viewBox="0 0 252.2 414.6" width="16" height="26" aria-hidden="true"><path d="M140.1 414.6 L97.3 223.0 L252.2 212.7 L249.1 0.0 L0.0 11.7 L34.4 414.6 L140.1 414.6 Z M93.8 145.8 L199.6 129.1 L206.8 162.7 L93.8 179.3 L93.8 145.8 Z" fill="currentColor" fill-rule="evenodd"/></svg>
+    Pancho Cabrera
+  </a>
+  <a href="https://toomanypanchos.github.io/" class="pill dark spring">Portafolio ↗</a>
 </header>
 
-<section class="intro">
-  <h1>Muebles a medida</h1>
-  <p>Diseño y construyo muebles en terciado. Cada uno parte como un modelo 3D que se puede recorrer y desarmar antes de cortar la primera pieza.</p>
-</section>
-<div class="count"><span>Proyectos</span><span>02</span></div>
+<main class="wrap" id="main">
+  <section class="head">
+    <h1 class="disp h1">Muebles</h1>
+    <p class="lede">Diseño y construyo muebles a medida en terciado. Cada uno parte como un modelo 3D que puedes girar y desarmar antes de que corte la primera pieza.</p>
+  </section>
+  <div class="bar mono"><span>Proyectos</span><span id="count"></span></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <noscript><p class="empty">Activa JavaScript para ver los proyectos.</p></noscript>
+</main>
 
-<article class="obra">
-  <a class="stage" href="proyectos/gabinete-hongos.html" data-modelo="assets/modelos/gabinete-hongos.json" data-color="#9a6036" aria-label="Ver el proyecto Gabinete para hongos">
-    <canvas aria-hidden="true"></canvas><span class="n">01</span><span class="cta">Explorar en 3D →</span>
-  </a>
-  <div class="info">
-    <span class="kind">Gabinete · 2026</span>
-    <h2>Gabinete para hongos</h2>
-    <p>Un mueble cerrado y aislado por dentro para dos cajas de cultivo de hongo ostra, levantado del suelo y con puertas que abren desde el centro.</p>
-    <dl><dt>Medidas</dt><dd>1.000 × 448 × 456 mm</dd><dt>Material</dt><dd>Terciado 15 mm, teñido</dd></dl>
-    <div class="thumbs">
-      <img src="fotos/gabinete-hongos/tres-cuartos-s.jpg" alt="Gabinete teñido en el jardín con una puerta abierta" loading="lazy" width="900" height="603">
-      <img src="fotos/gabinete-hongos/interior-s.jpg" alt="Gabinete con las dos puertas abiertas bajo un árbol florido" loading="lazy" width="900" height="603">
-    </div>
-    <a class="go" href="proyectos/gabinete-hongos.html">Ver proyecto <span aria-hidden="true">→</span></a>
-  </div>
-</article>
+<footer class="foot wrap"><span>© <span id="yr">2026</span> Pancho Cabrera</span><a href="https://toomanypanchos.github.io/" class="ul">Ver portafolio</a></footer>
 
-<article class="obra">
-  <a class="stage" href="proyectos/cama-l.html" data-modelo="assets/modelos/cama-l.json" data-color="#9e6538" aria-label="Ver el proyecto Cama L para perro">
-    <canvas aria-hidden="true"></canvas><span class="n">02</span><span class="cta">Explorar en 3D →</span>
-  </a>
-  <div class="info">
-    <span class="kind">Cama · 2026</span>
-    <h2>Cama L para perro</h2>
-    <p>Cama elevada con respaldo en L y guardado debajo: un cajón a la izquierda y un compartimento abierto a la derecha.</p>
-    <dl><dt>Medidas</dt><dd>1.032 × 550 × 650 mm</dd><dt>Material</dt><dd>Terciado 18 mm, teñido</dd></dl>
-    <div class="thumbs">
-      <img src="fotos/cama-l/jardin.jpg" alt="Cama teñida en el jardín con un perro salchicha sobre el cojín" loading="lazy" width="768" height="1024">
-      <img src="fotos/cama-l/perros-arriba.jpg" alt="Cama en terciado natural con dos perros sobre el cojín" loading="lazy" width="1024" height="768">
-    </div>
-    <a class="go" href="proyectos/cama-l.html">Ver proyecto <span aria-hidden="true">→</span></a>
-  </div>
-</article>
-
-<section class="proc">
-  <h3>Cómo trabajo</h3>
-  <p>Partimos con medidas y referencias. Antes de construir te envío el modelo 3D para que lo revises desde el celular, y lo ajustamos hasta que quede como lo imaginas.</p>
-</section>
-
-<footer class="foot"><span>Pancho Cabrera · Muebles a medida</span><a href="https://toomanypanchos.github.io/">Ver portafolio ↗</a></footer>
-</div>
-<script src="assets/three.min.js"></script>
-<script src="assets/visor.js"></script>
+<script>
+(async function(){
+  const grid=document.getElementById('grid');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  let L=[];
+  try{L=((await (await fetch('datos/proyectos.json',{cache:'no-cache'})).json()).proyectos||[]).filter(p=>p&&p.slug&&p.publicado!==false);}
+  catch(e){grid.innerHTML='<p class="empty">No se pudieron cargar los proyectos. Recarga la página.</p>';return;}
+  document.getElementById('count').textContent=String(L.length).padStart(2,'0');
+  if(!L.length){grid.innerHTML='<p class="empty">Pronto habrá proyectos aquí.</p>';return;}
+  const hover=matchMedia('(hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  L.forEach((p,i)=>{
+    const a=document.createElement('a');a.className='card';a.href='proyecto.html?p='+encodeURIComponent(p.slug);a.style.setProperty('--d',(i%3)*0.08+'s');
+    const box=document.createElement('div');box.className='card-img';
+    if(p.portada){const im=new Image();im.src=p.portada;im.alt='';im.loading=i<2?'eager':'lazy';im.decoding='async';box.append(im);}
+    if(p.modelo){const b=document.createElement('span');b.className='badge mono';b.textContent='Modelo 3D';box.append(b);}
+    if(p.preview&&hover){const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'none'});v.src=p.preview;v.setAttribute('aria-hidden','true');box.append(v);
+      a.addEventListener('mouseenter',()=>{v.play().then(()=>a.classList.add('playing')).catch(()=>{});});
+      a.addEventListener('mouseleave',()=>{v.pause();a.classList.remove('playing');});}
+    const row=document.createElement('div');row.className='card-row';
+    const t=document.createElement('span');t.className='card-t';t.textContent=p.titulo||'Proyecto';
+    const y=document.createElement('span');y.className='card-y mono';y.textContent=p.anio||'';row.append(t,y);
+    const d=document.createElement('p');d.textContent=p.resumen||'';
+    const go=document.createElement('span');go.className='card-go';go.innerHTML='<span class="ul">Ver proyecto</span><span aria-hidden="true">→</span>';
+    a.setAttribute('aria-label',(p.titulo||'Proyecto')+(p.anio?', '+p.anio:''));
+    a.append(box,row);if(p.resumen)a.append(d);a.append(go);grid.append(a);
+  });
+  const cards=[...grid.querySelectorAll('.card')];
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});cards.forEach(c=>io.observe(c));}
+  else cards.forEach(c=>c.classList.add('in'));
+})();
+</script>
 </body>
 </html>

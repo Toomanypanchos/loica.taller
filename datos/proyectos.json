@@ -1,0 +1,73 @@
+{
+  "proyectos": [
+    {
+      "slug": "gabinete-hongos",
+      "publicado": true,
+      "titulo": "Gabinete para hongos",
+      "anio": 2026,
+      "resumen": "Mueble cerrado y aislado por dentro para dos cajas de cultivo de hongo ostra, levantado del suelo y con puertas que abren desde el centro.",
+      "portada": "fotos/gabinete-hongos/tres-cuartos-s.jpg",
+      "preview": "",
+      "titular": "Un gabinete aislado para dos cajas de cultivo",
+      "descripcion": "Guarda dos cajas de cultivo de hongo ostra. Las paredes van forradas por dentro con plumavit de 2 cm para mantener la temperatura, y abajo en el fondo tiene un paso para los cables de las planchas térmicas. Está levantado 80 mm del suelo para que pase la aspiradora robot y se abre con dos puertas desde el centro.\n\nTerciado de 15 mm unido con pocket holes y bisagras de cazoleta.",
+      "medidas": {
+        "ancho": 1000,
+        "alto": 448,
+        "fondo": 456
+      },
+      "modelo": "assets/modelos/gabinete-hongos.json",
+      "acabados": [
+        {
+          "nombre": "Teñido",
+          "color": "#9a6036"
+        },
+        {
+          "nombre": "Natural",
+          "color": "#e2c79c"
+        }
+      ],
+      "video": "",
+      "video_texto": "",
+      "fotos": [
+        "fotos/gabinete-hongos/tres-cuartos.jpg",
+        "fotos/gabinete-hongos/interior.jpg",
+        "fotos/gabinete-hongos/puerta-abierta.jpg",
+        "fotos/gabinete-hongos/jardin-perro.jpg"
+      ]
+    },
+    {
+      "slug": "cama-l",
+      "publicado": true,
+      "titulo": "Cama L para perro",
+      "anio": 2026,
+      "resumen": "Cama elevada con respaldo en L y guardado debajo: un cajón a la izquierda y un compartimento abierto a la derecha.",
+      "portada": "fotos/cama-l/jardin.jpg",
+      "preview": "video/cama-l-stopmotion.mp4",
+      "titular": "Una cama elevada con guardado debajo",
+      "descripcion": "Cama para un perro de 20 a 35 kg, levantada del suelo y con un respaldo en L. Debajo tiene dos compartimentos: el izquierdo con un cajón y el derecho abierto.\n\nTerciado de 18 mm con lengüetas que atraviesan los muros y quedan a la vista. Se arma y desarma con uniones Minifix.",
+      "medidas": {
+        "ancho": 1032,
+        "alto": 550,
+        "fondo": 650
+      },
+      "modelo": "assets/modelos/cama-l.json",
+      "acabados": [
+        {
+          "nombre": "Teñido",
+          "color": "#9e6538"
+        },
+        {
+          "nombre": "Natural",
+          "color": "#e2c79c"
+        }
+      ],
+      "video": "video/cama-l-stopmotion.mp4",
+      "video_texto": "Las mismas piezas del modelo, armándose en stop motion.",
+      "fotos": [
+        "fotos/cama-l/jardin.jpg",
+        "fotos/cama-l/perros-arriba.jpg",
+        "fotos/cama-l/perros-frente.jpg"
+      ]
+    }
+  ]
+}
