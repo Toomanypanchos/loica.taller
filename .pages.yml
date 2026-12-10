@@ -7,7 +7,7 @@ media:
 
 content:
   - name: muebles
-    label: Muebles
+    label: Proyectos de Taller Loica
     type: file
     path: datos/proyectos.json
     fields:

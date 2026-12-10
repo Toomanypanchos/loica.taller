@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Muebles · Pancho Cabrera</title>
+<title>Taller Loica · Pancho Cabrera</title>
 <meta name="description" content="Muebles a medida en terciado, diseñados y construidos por Pancho Cabrera.">
-<meta property="og:title" content="Muebles · Pancho Cabrera">
+<meta property="og:title" content="Taller Loica · Pancho Cabrera">
 <meta property="og:description" content="Muebles a medida en terciado. Cada proyecto se puede recorrer en 3D.">
 <meta property="og:image" content="https://toomanypanchos.github.io/muebles/fotos/gabinete-hongos/tres-cuartos.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none}
 
 <main class="wrap" id="main">
   <section class="head">
-    <h1 class="disp h1">Muebles</h1>
+    <h1 class="disp h1">Taller Loica</h1>
     <p class="lede">Diseño y construyo muebles a medida en terciado. Cada uno parte como un modelo 3D que puedes girar y desarmar antes de que corte la primera pieza.</p>
   </section>
   <div class="bar mono"><span>Proyectos</span><span id="count"></span></div>
@@ -92,12 +92,11 @@ a{color:inherit;text-decoration:none}
   <noscript><p class="empty">Activa JavaScript para ver los proyectos.</p></noscript>
 </main>
 
-<footer class="foot wrap"><span>© <span id="yr">2026</span> Pancho Cabrera</span><a href="https://toomanypanchos.github.io/" class="ul">Ver portafolio</a></footer>
+<footer class="foot wrap" style="justify-content:center"><a href="https://toomanypanchos.github.io/" class="ul">Ver portafolio</a></footer>
 
 <script>
 (async function(){
   const grid=document.getElementById('grid');
-  document.getElementById('yr').textContent=new Date().getFullYear();
   let L=[];
   try{L=((await (await fetch('datos/proyectos.json',{cache:'no-cache'})).json()).proyectos||[]).filter(p=>p&&p.slug&&p.publicado!==false);}
   catch(e){grid.innerHTML='<p class="empty">No se pudieron cargar los proyectos. Recarga la página.</p>';return;}

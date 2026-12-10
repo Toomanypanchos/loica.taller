@@ -133,7 +133,7 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#eef0f2}
 <body>
 <section class="hero" aria-label="Modelo 3D">
   <div class="ov tl">
-    <a class="back" id="back" hidden href="../">← <span id="back-t">Muebles</span></a><div class="studio"><i></i><span id="studio"></span></div>
+    <a class="back" id="back" hidden href="../">← <span id="back-t">Taller Loica</span></a><div class="studio"><i></i><span id="studio"></span></div>
     <h1 id="title"></h1>
     <div class="meta" id="meta"></div>
   </div>
@@ -177,15 +177,16 @@ const $=id=>document.getElementById(id);const reduce=matchMedia('(prefers-reduce
 const P=D.proyecto||{},S=D.estudio||{},M=D.modelo||{piezas:[]};
 const fmt=v=>Math.round(v).toLocaleString('es-CL');
 document.title=(P.nombre||'Proyecto')+(S.nombre?' · '+S.nombre:'');
-$('studio').textContent=S.nombre||'Muebles a medida';$('title').textContent=P.nombre||'Proyecto';$('h2').textContent=P.titular||'El proyecto';
+if(S.ocultar){document.querySelector('.studio').hidden=true}else{$('studio').textContent=S.nombre||'';}$('title').textContent=P.nombre||'Proyecto';$('h2').textContent=P.titular||'El proyecto';
 const meta=[];if(P.cliente)meta.push(['Para',P.cliente]);if(P.version)meta.push(['Versión',P.version]);if(P.fecha)meta.push(['',P.fecha]);
 meta.forEach(([k,v])=>{const s=document.createElement('span');if(k){const b=document.createElement('b');b.textContent=k+' ';s.append(b);}s.append(v);$('meta').append(s);});
 $('desc').textContent=P.descripcion||'';
-$('ft-l').textContent=S.nombre||'';
+$('ft-l').textContent=S.ocultar?'':(S.nombre||'');
 if(D.tema)document.documentElement.dataset.tema=D.tema;
 if(D.volver){$('back').hidden=false;$('back').href=D.volver.href||'../';$('back-t').textContent=D.volver.texto||'Volver';}
 if(D.siguiente){$('next').hidden=false;$('next').href=D.siguiente.href;$('next-t').textContent=D.siguiente.nombre+' →';if(D.siguiente.img){$('next').classList.add('img');$('next').style.backgroundImage='url("'+encodeURI(D.siguiente.img)+'")';}}
-if(D.fin)document.querySelector('.foot span:last-child').textContent=D.fin;
+if(D.fin!==undefined)document.querySelector('.foot span:last-child').textContent=D.fin;
+if(!$('ft-l').textContent&&!document.querySelector('.foot span:last-child').textContent)document.querySelector('.foot').hidden=true;
 (function(){const G=D.galeria||[],V=D.video;if(!G.length&&!V)return;$('gal').hidden=false;
   if(V){const v=document.createElement('video');Object.assign(v,{src:V.src,muted:true,loop:true,playsInline:true,autoplay:!reduce,controls:reduce,preload:'metadata'});if(V.poster)v.poster=V.poster;v.setAttribute('aria-label',V.alt||'');$('vid').append(v);
     if(V.texto){const c=document.createElement('p');c.className='cap';c.textContent=V.texto;$('vid').append(c);}
@@ -369,10 +370,10 @@ let last=performance.now();
   let modelo=null;
   if(p.modelo){try{modelo=await (await fetch(p.modelo)).json();if(!modelo.piezas||!modelo.piezas.length)modelo=null;}catch(e){modelo=null;}}
   const fotos=(p.fotos||[]).filter(Boolean);
-  const D={tema:'portafolio',estudio:{nombre:'Pancho Cabrera · Muebles a medida'},volver:{href:'./',texto:'Muebles'},
-    fin:modelo?'Gira, acerca y desarma el modelo desde el computador o el celular.':'Pancho Cabrera · Muebles a medida',
+  const D={tema:'portafolio',estudio:{nombre:'Taller Loica',ocultar:true},volver:{href:'./',texto:'Taller Loica'},
+    fin:modelo?'Gira, acerca y desarma el modelo desde el computador o el celular.':'',
     siguiente:n?{href:'proyecto.html?p='+encodeURIComponent(n.slug),nombre:n.titulo,img:n.portada||''}:null,
-    proyecto:{nombre:p.titulo,titular:p.titular||'',fecha:p.anio?String(p.anio):'',descripcion:p.descripcion||'',medidas:p.medidas||{}},
+    proyecto:{nombre:p.titulo,titular:p.titular||'',fecha:'',descripcion:p.descripcion||'',medidas:p.medidas||{}},
     acabados:(p.acabados||[]).filter(a=>a&&a.color).length?p.acabados.filter(a=>a&&a.color):[{nombre:'Natural',color:'#e2c79c'}],
     galeria:fotos.map((f,k)=>({src:f,alt:(p.titulo||'Proyecto')+', foto '+(k+1)})),
     video:p.video?{src:p.video,texto:p.video_texto||'',alt:p.video_texto||p.titulo}:null,

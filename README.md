@@ -1,10 +1,10 @@
-# Muebles
+# Taller Loica
 
 Muebles a medida de Pancho Cabrera: https://toomanypanchos.github.io/muebles/
 
 ## Cómo editar
 
-Todo el contenido está en `datos/proyectos.json`. Se edita desde Pages CMS (app.pagescms.org → repositorio `muebles` → **Muebles**):
+Todo el contenido está en `datos/proyectos.json`. Se edita desde Pages CMS (app.pagescms.org → repositorio `muebles` → **Proyectos de Taller Loica**):
 
 - Cada proyecto es una tarjeta en la portada con su foto de portada, título, año y resumen.
 - El orden de la lista es el orden de la portada.
