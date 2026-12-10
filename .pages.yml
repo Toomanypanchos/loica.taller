@@ -1,9 +1,18 @@
 # Configuración de Pages CMS (app.pagescms.org) para el sitio de muebles.
+# Dos carpetas de archivos: fotos para imágenes y video para los videos (loops y video de la ficha)
 media:
-  input: fotos
-  output: /muebles/fotos
-  categories: [image, video]
-  rename: safe
+  - name: fotos
+    label: Fotos
+    input: fotos
+    output: /muebles/fotos
+    categories: [image]
+    rename: safe
+  - name: video
+    label: Videos
+    input: video
+    output: /muebles/video
+    categories: [video, image]
+    rename: safe
 
 content:
   - name: muebles
@@ -43,12 +52,15 @@ content:
           - name: portada
             label: Foto de portada
             type: image
+            options:
+              media: fotos
             required: true
             description: Se recorta en 4:3. JPG de menos de 400 KB y unos 1200 px de ancho.
           - name: preview
             label: Loop al pasar el cursor
             type: file
             options:
+              media: video
               extensions: [mp4, webm]
             description: Opcional. Video mudo de pocos segundos y menos de 3 MB.
           - name: titular
@@ -92,12 +104,15 @@ content:
           - name: fotos
             label: Fotos del mueble terminado
             type: image
+            options:
+              media: fotos
             list: true
             description: JPG de menos de 600 KB y unos 2000 px de ancho. Se muestran en este orden.
           - name: video
             label: Video
             type: file
             options:
+              media: video
               extensions: [mp4, webm]
             description: Opcional. Se reproduce en loop, mudo, sobre las fotos.
           - name: video_texto
