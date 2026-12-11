@@ -84,8 +84,8 @@ a{color:inherit;text-decoration:none}
 
 <main class="wrap" id="main">
   <section class="head">
-    <h1 class="disp h1">Taller Loica</h1>
-    <p class="lede">Diseño y construyo muebles a medida en terciado. Cada uno parte como un modelo 3D que puedes girar y desarmar antes de que corte la primera pieza.</p>
+    <h1 class="disp h1" id="titulo">Taller Loica</h1>
+    <p class="lede" id="presentacion">Diseño y construyo muebles a medida en terciado. Cada uno parte como un modelo 3D que puedes girar y desarmar antes de que corte la primera pieza.</p>
   </section>
   <div class="bar mono"><span>Proyectos</span><span id="count"></span></div>
   <div class="grid" id="grid" aria-live="polite"></div>
@@ -98,6 +98,11 @@ a{color:inherit;text-decoration:none}
 (async function(){
   const grid=document.getElementById('grid');
   let L=[];
+  // Título y presentación de la portada: se editan en Pages CMS ("Portada de Taller Loica")
+  fetch('datos/portada.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+    if(d.titulo){document.getElementById('titulo').textContent=d.titulo;}
+    if(d.presentacion){document.getElementById('presentacion').textContent=d.presentacion;}
+  }).catch(()=>{});
   try{L=((await (await fetch('datos/proyectos.json',{cache:'no-cache'})).json()).proyectos||[]).filter(p=>p&&p.slug&&p.publicado!==false);}
   catch(e){grid.innerHTML='<p class="empty">No se pudieron cargar los proyectos. Recarga la página.</p>';return;}
   document.getElementById('count').textContent=String(L.length).padStart(2,'0');

@@ -15,6 +15,19 @@ media:
     rename: safe
 
 content:
+  - name: portada
+    label: Portada de Taller Loica
+    type: file
+    path: datos/portada.json
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        description: El nombre grande de la portada.
+      - name: presentacion
+        label: Texto de presentación
+        type: text
+        description: El párrafo junto al título. Una o dos frases.
   - name: muebles
     label: Proyectos de Taller Loica
     type: file
