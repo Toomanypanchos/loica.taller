@@ -6,7 +6,7 @@
       "publicado": true,
       "anio": 2026,
       "resumen": "Mueble cerrado, levantado del suelo y con puertas que abren desde el centro.",
-      "portada": "/Loica.Taller/fotos/gabinete-hongos/tres-cuartos-s.jpg",
+      "portada": "fotos/gabinete-hongos/tres-cuartos-s.jpg",
       "titular": "Gabinete",
       "descripcion": "Terciado de 15 mm unido con pocket holes y bisagras de cazoleta.",
       "medidas": {
@@ -26,10 +26,10 @@
         }
       ],
       "fotos": [
-        "/Loica.Taller/fotos/gabinete-hongos/tres-cuartos.jpg",
-        "/Loica.Taller/fotos/gabinete-hongos/interior.jpg",
-        "/Loica.Taller/fotos/gabinete-hongos/puerta-abierta.jpg",
-        "/Loica.Taller/fotos/gabinete-hongos/jardin-perro.jpg"
+        "fotos/gabinete-hongos/tres-cuartos.jpg",
+        "fotos/gabinete-hongos/interior.jpg",
+        "fotos/gabinete-hongos/puerta-abierta.jpg",
+        "fotos/gabinete-hongos/jardin-perro.jpg"
       ]
     },
     {
@@ -38,8 +38,8 @@
       "publicado": true,
       "anio": 2026,
       "resumen": "Cama de perro desmontable elevada con respaldo en L y espacio para guarda cosas: un cajón a la izquierda y un compartimento abierto a la derecha.",
-      "portada": "/Loica.Taller/fotos/cama-l/jardin.jpg",
-      "preview": "/Loica.Taller/video/cama-l-stopmotion.mp4",
+      "portada": "fotos/cama-l/jardin.jpg",
+      "preview": "video/cama-l-stopmotion.mp4",
       "titular": "Una cama elevada con guardado debajo",
       "descripcion": "Cama para un perro de 20 a 35 kg, levantada del suelo y con un respaldo en L. Debajo tiene dos compartimentos: el izquierdo con un cajón y el derecho abierto.\n\nTerciado de 18 mm con lengüetas que atraviesan los muros y quedan a la vista. Se arma y desarma con uniones Minifix.",
       "medidas": {
@@ -59,11 +59,11 @@
         }
       ],
       "fotos": [
-        "/Loica.Taller/fotos/cama-l/jardin.jpg",
-        "/Loica.Taller/fotos/cama-l/perros-arriba.jpg",
-        "/Loica.Taller/fotos/cama-l/perros-frente.jpg"
+        "fotos/cama-l/jardin.jpg",
+        "fotos/cama-l/perros-arriba.jpg",
+        "fotos/cama-l/perros-frente.jpg"
       ],
-      "video": "/Loica.Taller/video/cama-l-stopmotion.mp4"
+      "video": "video/cama-l-stopmotion.mp4"
     }
   ]
 }
