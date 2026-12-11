@@ -1,6 +1,6 @@
 # Taller Loica
 
-Muebles a medida de Pancho Cabrera: https://toomanypanchos.github.io/Loica.Taller/
+Muebles a medida de Pancho Cabrera: https://toomanypanchos.github.io/loica.taller/
 
 ## Cómo editar
 

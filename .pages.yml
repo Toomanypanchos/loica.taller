@@ -4,13 +4,13 @@ media:
   - name: fotos
     label: Fotos
     input: fotos
-    output: /Loica.Taller/fotos
+    output: /loica.taller/fotos
     categories: [image]
     rename: safe
   - name: video
     label: Videos
     input: video
-    output: /Loica.Taller/video
+    output: /loica.taller/video
     categories: [video, image]
     rename: safe
 
