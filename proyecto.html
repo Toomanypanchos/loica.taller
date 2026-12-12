@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Proyecto</title>
+<!--g:seo-->
+<title>Proyecto · Taller Loica</title>
+<!--/g:seo-->
 <style>
 /* Showroom: una sala de exhibición fría y luminosa donde el mueble de terciado es lo único cálido.
    Fondo de ciclorama gris perla, texto grafito, acento tomado de la madera. Tipografía del sistema (funciona sin internet). */
@@ -14,34 +16,50 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
 button,textarea,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.hero{position:relative;height:100vh;height:100dvh;min-height:560px;background:radial-gradient(120% 90% at 50% 38%,var(--hi) 0%,var(--bg) 52%,var(--bg2) 100%);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:max(18px,env(safe-area-inset-top)) max(4vw,20px) 0}
+.nav{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none}.nav a:not(.pill-d):hover{text-decoration:underline;text-underline-offset:5px}
+.pill-d{background:var(--ink);color:var(--band)!important;border-radius:999px;padding:10px 16px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.pill-d:hover{transform:translateY(-2px) scale(1.03)}
+.intro{padding:clamp(22px,4vw,48px) max(4vw,20px) clamp(18px,2.4vw,28px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px}
+.stagewrap{padding:0 max(4vw,20px)}
+.stagebox{position:relative;height:clamp(380px,64vh,720px);border-radius:clamp(16px,2vw,28px);overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,var(--hi) 0%,var(--bg) 52%,var(--bg2) 100%);view-transition-name:visor}
+.stagebox.full{position:fixed;inset:0;height:100vh;height:100dvh;border-radius:0;z-index:100}
+html.v3d-full{overflow:hidden}
+.stagebox:not(.full) .views,.stagebox:not(.full) .br,.stagebox:not(.full) .hint{display:none!important}
+.xpand{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:9px 14px;min-height:42px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);box-shadow:0 8px 30px rgba(20,22,26,.08);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.xpand:hover{transform:scale(1.04)}.xpand svg{width:15px;height:15px}
+.tr-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+::view-transition-group(visor){animation-duration:.55s;animation-timing-function:cubic-bezier(.6,0,.2,1)}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.mini-touch #cv{touch-action:pan-y;cursor:zoom-in}
 #cv:active{cursor:grabbing}
 .ov{position:absolute;pointer-events:none}
 .ov>*{pointer-events:auto}
-.tl{top:max(22px,env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left));max-width:min(560px,70vw)}
+
 .studio{font-size:13px;letter-spacing:.02em;color:var(--mute);display:flex;align-items:center;gap:8px}
 .studio i{width:9px;height:9px;border-radius:50%;background:var(--wood);display:inline-block}
-h1{font-size:clamp(30px,4.6vw,52px);line-height:1.04;margin:10px 0 8px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.04;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .meta b{color:var(--ink);font-weight:600}
-.tr{top:max(22px,env(safe-area-inset-top));right:max(24px,env(safe-area-inset-right));display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.tr{top:16px;right:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .pill{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 30px rgba(20,22,26,.08)}
 .views{display:flex;padding:4px;gap:2px}
 .views button,.seg button{border:0;background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;color:var(--mute);font-size:14px;font-weight:600}
 .views button:hover,.seg button:hover{color:var(--ink)}
 .views button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.bc{left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%)}
+.bc{left:50%;bottom:20px;transform:translateX(-50%)}
 .seg{display:flex;padding:5px;gap:2px;position:relative}
 .seg button{padding:11px 22px;font-size:15px;position:relative;z-index:1}
 .seg button[aria-pressed="true"]{color:#fff}
 .seg .thumb{position:absolute;top:5px;bottom:5px;border-radius:999px;background:var(--ink);transition:left .45s cubic-bezier(.6,0,.2,1),width .45s cubic-bezier(.6,0,.2,1);z-index:0}
-.bl{left:max(24px,env(safe-area-inset-left));bottom:max(30px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.bl{left:18px;bottom:22px;display:flex;flex-direction:column;gap:8px}
 .lbl{font-size:12px;color:var(--mute);letter-spacing:.02em}
 .sw{display:flex;gap:8px;padding:6px 8px}
 .sw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 0 0 1px var(--line);padding:0}
 .sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
-.br{right:max(24px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom))}
+.br{right:18px;bottom:22px}
+.full .tr{top:max(18px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right))}.full .bc{bottom:max(24px,env(safe-area-inset-bottom))}.full .bl{left:max(22px,env(safe-area-inset-left));bottom:max(28px,env(safe-area-inset-bottom))}.full .br{right:max(22px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom))}
 .tg{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:14px;min-height:42px}
 .tg[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -57,7 +75,7 @@ a.b{display:inline-flex;align-items:center;text-decoration:none;color:inherit}a.
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.35;transform:translate(-50%,calc(-100% - 14px));white-space:nowrap;opacity:0;transition:opacity .15s}
 .tip.on{opacity:1}
 .hint{position:absolute;left:50%;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 70px);transform:translateX(-50%);font-size:13px;color:var(--mute);pointer-events:none;transition:opacity .6s;white-space:nowrap}
-.scrollcue{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:12px;color:var(--mute)}
+
 /* detalle */
 .band{padding:clamp(40px,6vw,88px) max(6vw,20px);background:var(--band)}
 :root[data-tema="crema"]{--bg:#efe9df;--bg2:#e0d6c6;--hi:#f9f5ee;--band:#f6f1e8;--ink:#1f1b16;--mute:#6e6457;--line:rgba(31,27,22,.13);--glass:rgba(250,246,239,.8)}
@@ -89,7 +107,7 @@ dialog.lb img{display:block;max-width:96vw;max-height:94vh;border-radius:8px}
 [data-tema="portafolio"] .back:hover{color:#e53333}
 [data-tema="portafolio"] .desc{font-size:19px;color:#3a3540}
 [data-tema="portafolio"] .gal video,[data-tema="portafolio"] .grid button{border-radius:18px}
-.sin3d .stagebox canvas,.sin3d .stagebox .ov,.sin3d .hint,.sin3d .labels{display:none!important}
+.sin3d .stagebox canvas,.sin3d .stagebox .ov,.sin3d .xpand,.sin3d .hint,.sin3d .labels{display:none!important}
 .sin3d .stagebox{background:var(--bg2) center/cover no-repeat;border-radius:clamp(14px,2vw,28px)}
 .next span{font-size:13px;color:var(--mute)}.next b{font-size:clamp(22px,3vw,34px);letter-spacing:-.01em}
 .next:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
@@ -113,44 +131,51 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#eef0f2}
 .b.ok{background:var(--ink);color:#fff}.b.ch{background:#eceef1}
 .small{font-size:13px;color:var(--mute);margin-top:14px}
 .small a{color:inherit}
-.foot{padding:26px max(6vw,20px) calc(26px + env(safe-area-inset-bottom));font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;background:var(--bg)}
+.foot{padding:40px max(6vw,20px) calc(32px + env(safe-area-inset-bottom));font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;background:var(--bg)}
+.foot a{color:inherit}.foot a:hover{color:var(--ink)}
 .nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute)}
 @media (max-width:820px){
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .tl{position:relative;top:auto;left:auto;max-width:none;padding:max(18px,env(safe-area-inset-top)) 20px 0}
-  .stagebox{position:relative;height:62vh;min-height:380px}
-  .tr{top:12px;right:12px}.bl{left:14px;bottom:86px}.br{right:14px;bottom:86px}.bc{bottom:16px}
-  .seg button{padding:10px 15px;font-size:14px}.hint{display:none}.scrollcue{display:none}
+  .stagebox:not(.full){height:58vh;height:58svh;min-height:320px}
+  .full .bl{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 64px)}.full .br{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 64px)}
+  .stagebox:not(.full) .bl{display:none}.bc{bottom:14px}
+  .seg button{padding:10px 15px;font-size:14px}.hint{display:none}
   .wrap{grid-template-columns:1fr}.card{position:static}
   .views button{padding:7px 10px;font-size:13px}
 }
-@media (min-width:821px){.stagebox{position:absolute;inset:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.dataset.tema="portafolio"</script>
 </head>
 <body>
-<section class="hero" aria-label="Modelo 3D">
-  <div class="ov tl">
-    <a class="back" id="back" hidden href="../">← <span id="back-t">Taller Loica</span></a><div class="studio"><i></i><span id="studio"></span></div>
-    <h1 id="title"></h1>
-    <div class="meta" id="meta"></div>
-  </div>
+<header class="top">
+  <a class="back" id="back" href="./">← <span id="back-t">Taller Loica</span></a>
+  <nav class="nav" aria-label="Contacto">
+<!--g:nav-->
+    <a href="https://www.instagram.com/loica.taller/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="mailto:buenosdiaspancho@gmail.com?subject=Consulta%20Taller%20Loica" class="pill-d" data-mail>Contacto</a>
+<!--/g:nav-->
+  </nav>
+</header>
+<section class="intro" aria-labelledby="title">
+  <div class="studio" hidden><i></i><span id="studio"></span></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</section>
+<section class="stagewrap" aria-label="Modelo 3D">
   <div class="stagebox" id="stagebox">
     <canvas id="cv" aria-label="Modelo 3D del mueble. Arrastra para girar."></canvas>
     <div class="labels" id="labels"></div>
     <div class="tip" id="tip"></div>
-    <div class="ov tr"><div class="pill views" role="group" aria-label="Punto de vista">
+    <div class="ov tr"><div class="tr-row"><div class="pill views" role="group" aria-label="Punto de vista">
       <button type="button" data-v="persp" aria-pressed="true">3D</button><button type="button" data-v="front" aria-pressed="false">Frente</button><button type="button" data-v="side" aria-pressed="false">Lado</button><button type="button" data-v="top" aria-pressed="false">Arriba</button>
-    </div></div>
+    </div><button type="button" class="xpand" id="xpand" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path id="xpand-i" d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg><span id="xpand-t">Expandir</span></button></div></div>
     <div class="ov bl"><span class="lbl" id="fin-name">Acabado</span><div class="pill sw" id="sw" role="group" aria-label="Acabado"></div></div>
     <div class="ov br" style="display:flex;gap:8px"><button class="tg" type="button" id="b-pz" aria-pressed="false">Piezas</button></div>
     <div class="hint" id="hint">Arrastra para girar · pellizca o usa la rueda para acercar</div>
     <div class="ov bc"><div class="pill seg" role="group" aria-label="Vista del modelo" id="seg"><span class="thumb" id="thumb"></span>
       <button type="button" data-s="asm" aria-pressed="true">Armado</button><button type="button" data-s="exp" aria-pressed="false">Explotado</button><button type="button" data-s="flat" aria-pressed="false">Despiece</button></div></div>
   </div>
-  <div class="scrollcue">Detalles ↓</div>
 </section>
 
 <section class="band" aria-label="Detalles del proyecto" id="band">
@@ -165,7 +190,13 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#eef0f2}
 <section class="gal" id="gal" hidden aria-label="Fotos del proyecto"><div class="wrap"><h3>El mueble terminado</h3><div id="vid"></div><div class="grid" id="grid"></div></div></section>
 <a class="next" id="next" hidden href="#"><span>Siguiente proyecto</span><b id="next-t"></b></a>
 <dialog class="lb" id="lb"><img id="lb-img" alt=""></dialog>
-<footer class="foot"><span id="ft-l"></span><span>Gira, acerca y explora el modelo desde el computador o el celular.</span></footer>
+<footer class="foot">
+<!--g:foot-->
+  <a href="mailto:buenosdiaspancho@gmail.com?subject=Consulta%20Taller%20Loica" data-mail>buenosdiaspancho@gmail.com</a>
+  <a href="https://www.instagram.com/loica.taller/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://toomanypanchos.github.io/">Portafolio</a>
+<!--/g:foot-->
+</footer>
 
 <script id="data" type="application/json">{}</script>
 <script src="assets/three.min.js"></script>
@@ -176,17 +207,15 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=D.proyecto||{},S=D.estudio||{},M=D.modelo||{piezas:[]};
 const fmt=v=>Math.round(v).toLocaleString('es-CL');
-document.title=(P.nombre||'Proyecto')+(S.nombre?' · '+S.nombre:'');
+if(!document.documentElement.dataset.slug)document.title=(P.nombre||'Proyecto')+(S.nombre?' · '+S.nombre:'');
 if(S.ocultar){document.querySelector('.studio').hidden=true}else{$('studio').textContent=S.nombre||'';}$('title').textContent=P.nombre||'Proyecto';$('h2').textContent=P.titular||'El proyecto';
 const meta=[];if(P.cliente)meta.push(['Para',P.cliente]);if(P.version)meta.push(['Versión',P.version]);if(P.fecha)meta.push(['',P.fecha]);
 meta.forEach(([k,v])=>{const s=document.createElement('span');if(k){const b=document.createElement('b');b.textContent=k+' ';s.append(b);}s.append(v);$('meta').append(s);});
 $('desc').textContent=P.descripcion||'';
-$('ft-l').textContent=S.ocultar?'':(S.nombre||'');
 if(D.tema)document.documentElement.dataset.tema=D.tema;
-if(D.volver){$('back').hidden=false;$('back').href=D.volver.href||'../';$('back-t').textContent=D.volver.texto||'Volver';}
+if(D.volver){$('back').hidden=false;$('back').href=D.volver.href||'./';$('back-t').textContent=D.volver.texto||'Volver';}
 if(D.siguiente){$('next').hidden=false;$('next').href=D.siguiente.href;$('next-t').textContent=D.siguiente.nombre+' →';if(D.siguiente.img){$('next').classList.add('img');$('next').style.backgroundImage='url("'+encodeURI(D.siguiente.img)+'")';}}
-if(D.fin!==undefined)document.querySelector('.foot span:last-child').textContent=D.fin;
-if(!$('ft-l').textContent&&!document.querySelector('.foot span:last-child').textContent)document.querySelector('.foot').hidden=true;
+document.querySelectorAll('[data-mail]').forEach(a=>{a.href=a.href.replace(/subject=[^&]*/,'subject='+encodeURIComponent('Consulta: '+(P.nombre||'Taller Loica')));});
 (function(){const G=D.galeria||[],V=D.video;if(!G.length&&!V)return;$('gal').hidden=false;
   if(V){const v=document.createElement('video');Object.assign(v,{src:V.src,muted:true,loop:true,playsInline:true,autoplay:!reduce,controls:reduce,preload:'metadata'});if(V.poster)v.poster=V.poster;v.setAttribute('aria-label',V.alt||'');$('vid').append(v);
     if(V.texto){const c=document.createElement('p');c.className='cap';c.textContent=V.texto;$('vid').append(c);}
@@ -334,6 +363,22 @@ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 function lerpM(a,b,k,out){a.decompose(_p0,_q0,_s);b.decompose(_p1,_q1,_s);_p0.lerp(_p1,k);_q0.slerp(_q1,k);
   if(k>0&&k<1)_p0.y+=Math.sin(k*Math.PI)*(state==='flat'||(a===b)?R*.12:0);return out.compose(_p0,_q0,_s.set(1,1,1));}
 fitState(true);ctrl.autoRotate=!reduce;
+// ---------- visor compacto en la página, pantalla completa al expandir
+const stg=$('stagebox'),xb=$('xpand'),coarse=matchMedia('(pointer: coarse)').matches;let full=false,pushed=false;
+const ICON={abrir:'M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5',cerrar:'M14 6h-4V2M2 10h4v4M10 6l4.5-4.5M6 10l-4.5 4.5'};
+function applyMode(){stg.classList.toggle('full',full);stg.classList.toggle('mini-touch',!full&&coarse);document.documentElement.classList.toggle('v3d-full',full);
+  // compacto: la rueda y el pellizco hacen scroll de la página; en celular el visor solo se abre con un toque
+  ctrl.enableZoom=full;ctrl.enablePan=full;ctrl.enabled=full||!coarse;
+  xb.setAttribute('aria-expanded',full);$('xpand-t').textContent=full?'Minimizar':'Expandir';$('xpand-i').setAttribute('d',full?ICON.cerrar:ICON.abrir);
+  resize();fitState(true);renderer.render(scene,cam);moveThumb();}
+function setFull(v,fromPop){if(v===full)return;full=v;
+  if(document.startViewTransition&&!reduce)document.startViewTransition(applyMode);else applyMode();
+  if(v){history.pushState({v3d:1},'');pushed=true;}else{if(pushed&&!fromPop)history.back();pushed=false;}}
+xb.onclick=()=>setFull(!full);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&full)setFull(false);});
+addEventListener('popstate',()=>{if(full)setFull(false,true);});
+cv.addEventListener('click',()=>{if(!full&&coarse)setFull(true);});
+applyMode();
 let last=performance.now();
 (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(t<1){t=Math.min(1,t+dt/1.6);parts.forEach(p=>{const k=ease(Math.max(0,Math.min(1,(t-p.delay)/(1-.35))));lerpM(p.from,p.to,k,p.cur);p.g.matrix.copy(p.cur);p.g.matrixWorldNeedsUpdate=true;});}
@@ -361,7 +406,8 @@ let last=performance.now();
 
 <script>
 (async function(){
-  const slug=new URLSearchParams(location.search).get('p')||location.hash.slice(1);
+  const slug=document.documentElement.dataset.slug||new URLSearchParams(location.search).get('p')||location.hash.slice(1);
+  if(!document.documentElement.dataset.slug&&slug){const c=document.createElement('link');c.rel='canonical';c.href=new URL('proyectos/'+encodeURIComponent(slug)+'/',location.href).href;document.head.append(c);}
   let L=[];
   try{L=((await (await fetch('datos/proyectos.json',{cache:'no-cache'})).json()).proyectos||[]).filter(p=>p&&p.slug&&p.publicado!==false);}catch(e){}
   const i=L.findIndex(p=>p.slug===slug);
@@ -371,8 +417,7 @@ let last=performance.now();
   if(p.modelo){try{modelo=await (await fetch(p.modelo)).json();if(!modelo.piezas||!modelo.piezas.length)modelo=null;}catch(e){modelo=null;}}
   const fotos=(p.fotos||[]).filter(Boolean);
   const D={tema:'portafolio',estudio:{nombre:'Taller Loica',ocultar:true},volver:{href:'./',texto:'Taller Loica'},
-    fin:modelo?'Gira, acerca y desarma el modelo desde el computador o el celular.':'',
-    siguiente:n?{href:'proyecto.html?p='+encodeURIComponent(n.slug),nombre:n.titulo,img:n.portada||''}:null,
+    siguiente:n?{href:'proyectos/'+encodeURIComponent(n.slug)+'/',nombre:n.titulo,img:n.portada||''}:null,
     proyecto:{nombre:p.titulo,titular:p.titular||'',fecha:'',descripcion:p.descripcion||'',medidas:p.medidas||{}},
     acabados:(p.acabados||[]).filter(a=>a&&a.color).length?p.acabados.filter(a=>a&&a.color):[{nombre:'Natural',color:'#e2c79c'}],
     galeria:fotos.map((f,k)=>({src:f,alt:(p.titulo||'Proyecto')+', foto '+(k+1)})),

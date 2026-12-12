@@ -28,6 +28,22 @@ content:
         label: Texto de presentación
         type: text
         description: El párrafo junto al título. Una o dos frases.
+      - name: correo
+        label: Correo de contacto
+        type: string
+        description: Lo abre el botón Contacto. Si lo dejas vacío, el botón no aparece.
+      - name: instagram
+        label: Instagram
+        type: string
+        description: 'Link completo, ej: https://www.instagram.com/loica.taller/'
+      - name: ciudad
+        label: Ciudad
+        type: string
+        description: Solo la ven los buscadores (título de la pestaña y Google). Déjalo vacío si no quieres mostrarla.
+      - name: descripcion_google
+        label: Descripción para Google
+        type: text
+        description: El texto que aparece bajo el título en Google y al compartir el link. Unos 150 caracteres.
   - name: muebles
     label: Proyectos de Taller Loica
     type: file

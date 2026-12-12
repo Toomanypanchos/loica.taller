@@ -18,3 +18,7 @@ Todo el contenido está en `datos/proyectos.json`. Se edita desde Pages CMS (app
 - `assets/modelos/`: modelos 3D en JSON, generados desde el Taller
 - `proyectos/`: redirecciones de los links antiguos
 - `clientes/`: revisiones para clientes, sin enlace desde la portada
+
+## Páginas para buscadores
+
+`scripts/generar.mjs` arma una página por proyecto en `proyectos/<identificador>/`, el `sitemap.xml` y las etiquetas de la portada (título, descripción, imagen al compartir, datos estructurados). Lo corre solo GitHub Actions cada vez que guardas algo en Pages CMS; no hay que hacer nada a mano. El correo, el Instagram, la ciudad y la descripción para Google se editan en "Portada de Taller Loica".

@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Taller Loica · Pancho Cabrera</title>
-<meta name="description" content="Muebles a medida en terciado, diseñados y construidos por Pancho Cabrera.">
-<meta property="og:title" content="Taller Loica · Pancho Cabrera">
-<meta property="og:description" content="Muebles a medida en terciado. Cada proyecto se puede recorrer en 3D.">
-<meta property="og:image" content="https://toomanypanchos.github.io/loica.taller/fotos/gabinete-hongos/tres-cuartos.jpg">
+<!--g:seo-->
+<title>Taller Loica · Muebles a medida en terciado, Santiago</title>
+<meta name="description" content="Muebles a medida en terciado, diseñados y construidos por Pancho Cabrera en Santiago. Cada proyecto se puede recorrer en 3D, con sus medidas y fotos del…">
+<link rel="canonical" href="https://toomanypanchos.github.io/loica.taller/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Taller Loica">
+<meta property="og:title" content="Taller Loica · Muebles a medida en terciado, Santiago">
+<meta property="og:description" content="Muebles a medida en terciado, diseñados y construidos por Pancho Cabrera en Santiago. Cada proyecto se puede recorrer en 3D, con sus medidas y fotos del…">
+<meta property="og:url" content="https://toomanypanchos.github.io/loica.taller/">
+<meta property="og:image" content="https://toomanypanchos.github.io/loica.taller/fotos/gabinete-hongos/tres-cuartos-s.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://toomanypanchos.github.io/loica.taller/#taller","name":"Taller Loica","url":"https://toomanypanchos.github.io/loica.taller/","description":"Muebles a medida en terciado, diseñados y construidos por Pancho Cabrera en Santiago. Cada proyecto se puede recorrer en 3D, con sus medidas y fotos del mueble terminado.","image":"https://toomanypanchos.github.io/loica.taller/fotos/gabinete-hongos/tres-cuartos-s.jpg","email":"buenosdiaspancho@gmail.com","areaServed":{"@type":"City","name":"Santiago"},"address":{"@type":"PostalAddress","addressLocality":"Santiago","addressCountry":"CL"},"sameAs":["https://www.instagram.com/loica.taller/"],"founder":{"@type":"Person","name":"Pancho Cabrera","url":"https://toomanypanchos.github.io/"}},{"@type":"ItemList","name":"Proyectos","itemListElement":[{"@type":"ListItem","position":1,"url":"https://toomanypanchos.github.io/loica.taller/proyectos/gabinete/","name":"Gabinete simple"},{"@type":"ListItem","position":2,"url":"https://toomanypanchos.github.io/loica.taller/proyectos/cama-o/","name":"Cama_Otto"}]}]}</script>
+<!--/g:seo-->
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -41,7 +49,7 @@ a{color:inherit;text-decoration:none}
 
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:20px 48px;align-items:end;padding-top:clamp(28px,6vw,88px)}
 .h1{font-size:clamp(56px,11vw,168px)}
-.lede{margin:0;max-width:34ch;font-size:clamp(17px,1.5vw,21px);color:#3a3540}
+.lede{margin:0;max-width:34ch;white-space:pre-line;font-size:clamp(17px,1.5vw,21px);color:#3a3540}
 .bar{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(28px,4vw,48px);padding-top:16px;border-top:2px solid var(--ink)}
 
 /* Tarjetas: portada + título, año y una descripción corta */
@@ -64,7 +72,9 @@ a{color:inherit;text-decoration:none}
   .card:hover .card-go span:first-child{background-size:100% 2px}
 }
 .empty{color:var(--mute)}
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-block:40px max(32px,env(safe-area-inset-bottom));margin-top:clamp(64px,9vw,120px)}
+.nav{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;font-weight:600;font-size:15px}
+@media (max-width:560px){.hide-sm{display:none}}
+.foot{display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-block:40px max(32px,env(safe-area-inset-bottom));margin-top:clamp(64px,9vw,120px)}
 
 .js-motion .card{opacity:0;transform:translateY(40px)}
 .js-motion .card.in{opacity:1;transform:none;transition:opacity .7s ease,transform .9s var(--spring);transition-delay:var(--d,0s)}
@@ -78,20 +88,36 @@ a{color:inherit;text-decoration:none}
     <svg viewBox="0 0 252.2 414.6" width="16" height="26" aria-hidden="true"><path d="M140.1 414.6 L97.3 223.0 L252.2 212.7 L249.1 0.0 L0.0 11.7 L34.4 414.6 L140.1 414.6 Z M93.8 145.8 L199.6 129.1 L206.8 162.7 L93.8 179.3 L93.8 145.8 Z" fill="currentColor" fill-rule="evenodd"/></svg>
     Pancho Cabrera
   </a>
-  <a href="https://toomanypanchos.github.io/" class="pill dark spring">Portafolio ↗</a>
+  <nav class="nav" aria-label="Contacto">
+<!--g:nav-->
+    <a href="https://www.instagram.com/loica.taller/" class="ul" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://toomanypanchos.github.io/" class="ul hide-sm">Portafolio ↗</a>
+    <a href="mailto:buenosdiaspancho@gmail.com?subject=Consulta%20Taller%20Loica" class="pill dark spring">Contacto</a>
+<!--/g:nav-->
+  </nav>
 </header>
 
 <main class="wrap" id="main">
   <section class="head">
-    <h1 class="disp h1" id="titulo">Taller Loica</h1>
-    <p class="lede" id="presentacion">Diseño y construyo muebles a medida en terciado. Cada uno parte como un modelo 3D que puedes girar y desarmar antes de que corte la primera pieza.</p>
+    <h1 class="disp h1" id="titulo">Loica taller</h1>
+    <p class="lede" id="presentacion">Taller de carpintería
+Diseño de muebles personalizados</p>
   </section>
   <div class="bar mono"><span>Proyectos</span><span id="count"></span></div>
-  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="grid" id="grid" aria-live="polite"><!--g:cards-->
+<a class="card in" href="proyectos/gabinete/"><div class="card-img"><img src="fotos/gabinete-hongos/tres-cuartos-s.jpg" alt="Gabinete simple" loading="lazy" decoding="async"></div><div class="card-row"><span class="card-t">Gabinete simple</span><span class="card-y mono">2026</span></div><p>Mueble cerrado, levantado del suelo y con puertas que abren desde el centro.</p></a>
+<a class="card in" href="proyectos/cama-o/"><div class="card-img"><img src="fotos/cama-l/jardin.jpg" alt="Cama_Otto" loading="lazy" decoding="async"></div><div class="card-row"><span class="card-t">Cama_Otto</span><span class="card-y mono">2026</span></div><p>Cama de perro desmontable elevada con respaldo en L y espacio para guarda cosas: un cajón a la izquierda y un compartimento abierto a la derecha.</p></a>
+<!--/g:cards--></div>
   <noscript><p class="empty">Activa JavaScript para ver los proyectos.</p></noscript>
 </main>
 
-<footer class="foot wrap" style="justify-content:center"><a href="https://toomanypanchos.github.io/" class="ul">Ver portafolio</a></footer>
+<footer class="foot wrap">
+<!--g:foot-->
+  <a href="mailto:buenosdiaspancho@gmail.com?subject=Consulta%20Taller%20Loica" class="ul">buenosdiaspancho@gmail.com</a>
+  <a href="https://www.instagram.com/loica.taller/" class="ul" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://toomanypanchos.github.io/" class="ul">Portafolio</a>
+<!--/g:foot-->
+</footer>
 
 <script>
 (async function(){
@@ -104,11 +130,12 @@ a{color:inherit;text-decoration:none}
   }).catch(()=>{});
   try{L=((await (await fetch('datos/proyectos.json',{cache:'no-cache'})).json()).proyectos||[]).filter(p=>p&&p.slug&&p.publicado!==false);}
   catch(e){grid.innerHTML='<p class="empty">No se pudieron cargar los proyectos. Recarga la página.</p>';return;}
+  grid.innerHTML='';
   document.getElementById('count').textContent=String(L.length).padStart(2,'0');
   if(!L.length){grid.innerHTML='<p class="empty">Pronto habrá proyectos aquí.</p>';return;}
   const hover=matchMedia('(hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   L.forEach((p,i)=>{
-    const a=document.createElement('a');a.className='card';a.href='proyecto.html?p='+encodeURIComponent(p.slug);a.style.setProperty('--d',(i%3)*0.08+'s');
+    const a=document.createElement('a');a.className='card';a.href='proyectos/'+encodeURIComponent(p.slug)+'/';a.style.setProperty('--d',(i%3)*0.08+'s');
     const box=document.createElement('div');box.className='card-img';
     if(p.portada){const im=new Image();im.src=p.portada;im.alt='';im.loading=i<2?'eager':'lazy';im.decoding='async';box.append(im);}
     if(p.preview&&hover){const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'none'});v.src=p.preview;v.setAttribute('aria-hidden','true');box.append(v);
