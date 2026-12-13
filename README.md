@@ -17,7 +17,7 @@ Todo el contenido está en `datos/proyectos.json`. Se edita desde Pages CMS (app
 - `proyecto.html?p=<identificador>`: ficha de cada proyecto (modelo 3D, descripción, fotos)
 - `assets/modelos/`: modelos 3D en JSON, generados desde el Taller
 - `proyectos/`: redirecciones de los links antiguos
-- `clientes/`: revisiones para clientes, sin enlace desde la portada
+- `clientes/`: revisiones para clientes, sin enlace desde la portada. Lista de todas: `clientes/lista-ac33b3.html` (se arma sola con los archivos de la carpeta)
 
 ## Páginas para buscadores
 

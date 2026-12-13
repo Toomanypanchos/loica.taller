@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Clientes · Taller Loica</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--cream:#f4ece0;--paper:#fbf6ee;--red:#e53333;--ink:#1b1820;--mute:#4a4450;--line:#d9cdb8;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--cream);color:var(--ink)}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin-inline:auto;padding:clamp(28px,6vw,72px) max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.top i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(44px,8vw,84px);margin:18px 0 36px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.t{font-family:var(--disp);font-weight:700;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;min-width:0}
+.t:hover{color:var(--red)}
+.m{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em;grid-column:1}
+.acc{grid-column:2;grid-row:1/3;display:flex;gap:8px}
+button,.open{font:500 14px var(--body);border:1px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.open{background:var(--ink);color:var(--paper)}
+button:hover{background:var(--paper)}
+.msg{color:var(--mute);padding:24px 0}
+@media (max-width:560px){li{grid-template-columns:1fr}.acc{grid-column:1;grid-row:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><i></i>Taller Loica</div>
+  <h1>Clientes</h1>
+  <ul id="lista"></ul>
+  <p class="msg" id="msg">Cargando…</p>
+</div>
+<script>
+// Lista sola los archivos de esta carpeta desde la API pública de GitHub: no hay que mantenerla a mano.
+const owner=location.hostname.split('.')[0], repo=location.pathname.split('/')[1], self=location.pathname.split('/').pop();
+const api=`https://api.github.com/repos/${owner}/${repo}`;
+const fecha=s=>new Date(s).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
+const lista=document.getElementById('lista'), msg=document.getElementById('msg');
+(async()=>{
+  try{
+    const r=await fetch(`${api}/contents/clientes`); if(!r.ok) throw 0;
+    const files=(await r.json()).filter(f=>f.name.endsWith('.html')&&f.name!==self&&!f.name.startsWith('lista-'));
+    const items=await Promise.all(files.map(async f=>{
+      let titulo=f.name.replace(/-[0-9a-f]{6}\.html$|\.html$/,'').replace(/-/g,' '), cambio=null;
+      try{const h=await (await fetch(f.name)).text();const m=h.match(/<title>([^<]+)/);if(m)titulo=m[1].split(' · ')[0].trim();}catch(e){}
+      try{const c=await (await fetch(`${api}/commits?path=clientes/${f.name}&per_page=1`)).json();cambio=c[0].commit.committer.date;}catch(e){}
+      return {f,titulo,cambio};
+    }));
+    items.sort((a,b)=>(b.cambio||'').localeCompare(a.cambio||''));
+    for(const it of items){
+      const url=new URL(it.f.name,location.href).href, li=document.createElement('li');
+      li.innerHTML=`<a class="t"></a><span class="m"></span><span class="acc"><button type="button">Copiar enlace</button><a class="open" target="_blank" rel="noopener">Abrir</a></span>`;
+      const t=li.querySelector('.t');t.textContent=it.titulo;t.href=url;t.target='_blank';
+      li.querySelector('.open').href=url;
+      li.querySelector('.m').textContent=it.cambio?`Actualizado el ${fecha(it.cambio)}`:it.f.name;
+      const b=li.querySelector('button');
+      b.onclick=async()=>{try{await navigator.clipboard.writeText(url);b.textContent='Copiado';}catch(e){prompt('Enlace',url);}setTimeout(()=>b.textContent='Copiar enlace',1600);};
+      lista.append(li);
+    }
+    msg.hidden=items.length>0; if(!items.length) msg.textContent='Todavía no hay proyectos de clientes.';
+  }catch(e){msg.textContent='No se pudo leer la lista desde GitHub. Vuelve a intentarlo en unos minutos.';}
+})();
+</script>
+</body>
+</html>
