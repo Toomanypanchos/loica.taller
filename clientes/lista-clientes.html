@@ -47,11 +47,13 @@ const fecha=s=>new Date(s).toLocaleDateString('es-CL',{day:'numeric',month:'long
 const lista=document.getElementById('lista'), msg=document.getElementById('msg');
 (async()=>{
   try{
+    let cfg={};try{const j=await (await fetch('../datos/clientes.json',{cache:'no-cache'})).json();(j.clientes||[]).forEach(c=>cfg[c.archivo]=c);}catch(e){}
     const r=await fetch(`${api}/contents/clientes`); if(!r.ok) throw 0;
-    const files=(await r.json()).filter(f=>f.name.endsWith('.html')&&f.name!==self&&!f.name.startsWith('lista-'));
+    const files=(await r.json()).filter(f=>f.name.endsWith('.html')&&f.name!==self&&!f.name.startsWith('lista-')&&!(cfg[f.name]&&cfg[f.name].visible===false));
     const items=await Promise.all(files.map(async f=>{
       let titulo=f.name.replace(/-[0-9a-f]{6}\.html$|\.html$/,'').replace(/-/g,' '), cambio=null;
-      try{const h=await (await fetch(f.name)).text();const m=h.match(/<title>([^<]+)/);if(m)titulo=m[1].split(' · ')[0].trim();}catch(e){}
+      if(cfg[f.name]&&cfg[f.name].nombre) titulo=cfg[f.name].nombre;
+      else try{const h=await (await fetch(f.name)).text();const m=h.match(/<title>([^<]+)/);if(m)titulo=m[1].split(' · ')[0].trim();}catch(e){}
       try{const c=await (await fetch(`${api}/commits?path=clientes/${f.name}&per_page=1`)).json();cambio=c[0].commit.committer.date;}catch(e){}
       return {f,titulo,cambio};
     }));

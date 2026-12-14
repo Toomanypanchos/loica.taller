@@ -1,0 +1,16 @@
+{
+  "clientes": [
+    {
+      "archivo": "cama-extensible-83b502.html",
+      "nombre": "Cama extensible",
+      "subtitulo": "Propuesta v1 · diciembre 2026",
+      "visible": true
+    },
+    {
+      "archivo": "banca-cama-577438.html",
+      "nombre": "Banca cama",
+      "subtitulo": "Propuesta v1 · diciembre 2026",
+      "visible": true
+    }
+  ]
+}

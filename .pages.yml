@@ -147,3 +147,31 @@ content:
           - name: video_texto
             label: Texto bajo el video
             type: string
+  - name: clientes
+    label: Proyectos de clientes
+    type: file
+    path: datos/clientes.json
+    fields:
+      - name: clientes
+        label: Clientes
+        type: object
+        list: true
+        fields:
+          - name: archivo
+            label: Archivo
+            type: string
+            required: true
+            description: 'Nombre del archivo en la carpeta clientes, ej: banca-cama-577438.html. No lo cambies: es el link que tiene el cliente.'
+          - name: nombre
+            label: Nombre del proyecto
+            type: string
+            required: true
+          - name: subtitulo
+            label: Texto bajo el nombre
+            type: string
+            description: 'Ej: Propuesta v2 · enero 2027. Si lo dejas vacío, no aparece.'
+          - name: visible
+            label: Mostrar en la lista de clientes
+            type: boolean
+            default: true
+            description: Desmárcalo para sacarlo de tu lista. El link del cliente sigue funcionando.

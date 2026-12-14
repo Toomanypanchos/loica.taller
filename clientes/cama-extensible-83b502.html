@@ -1462,5 +1462,14 @@ let last=performance.now();
   const s=document.createElement('script');s.textContent=document.getElementById('main').textContent;document.body.appendChild(s);
 })();
 </script>
+<script>
+// Nombre y subtítulo editables desde Pages CMS (datos/clientes.json)
+if(location.pathname.includes('/clientes/'))fetch('../datos/clientes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
+  const f=decodeURIComponent(location.pathname.split('/').pop()),c=j&&(j.clientes||[]).find(x=>x.archivo===f);if(!c)return;
+  const t=document.getElementById('title'),m=document.getElementById('meta');
+  if(c.nombre){t.textContent=c.nombre;const r=document.title.split(' · ').slice(1).join(' · ');document.title=c.nombre+(r?' · '+r:'');}
+  if(m&&typeof c.subtitulo==='string'){m.textContent='';if(c.subtitulo){const s=document.createElement('span');s.textContent=c.subtitulo;m.append(s);}}
+}).catch(()=>{});
+</script>
 </body>
 </html>
