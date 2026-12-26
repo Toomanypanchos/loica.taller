@@ -217,7 +217,7 @@ const visible=M.piezas.filter(p=>!(M.capas||[]).some(c=>c.k===p.capa&&c.oculta))
   if(!it.length)$('specs').hidden=true;if(!it.length&&!P.descripcion&&!P.titular)$('band').hidden=true;})();
 
 if(!window.THREE){$('stagebox').insertAdjacentHTML('beforeend','<div class="nogl">No se pudo iniciar el visor 3D en este navegador.</div>');}
-else{
+else{(function(){
 // ---------- escena
 const cv=$('cv');let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){$('stagebox').insertAdjacentHTML('beforeend','<div class="nogl">Este navegador no permite gráficos 3D (WebGL). Prueba abrir el archivo en Chrome o Safari.</div>');throw e;}
@@ -394,7 +394,7 @@ let last=performance.now();
     placed.push([x,y,w,h]);d.el.style.left=x+'px';d.el.style.top=y+'px';d.el.classList.toggle('on',_v.z<1);});
   if(tip.classList.contains('on')&&tip._p){const b=new THREE.Box3().setFromObject(tip._p.mesh);_v.set((b.min.x+b.max.x)/2,b.max.y,(b.min.z+b.max.z)/2).project(cam);tip.style.left=((_v.x+1)/2*r.width)+'px';tip.style.top=((1-_v.y)/2*r.height)+'px';}
   requestAnimationFrame(loop);})(last);
-}
+})();}
 }
 </script>
 

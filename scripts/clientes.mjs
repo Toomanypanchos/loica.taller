@@ -9,16 +9,25 @@ const DIR = 'clientes';
 const MARCA = '<!--visor-movil-->';
 let cambios = 0;
 
+// Safari (iPhone y Mac) no deja que las funciones declaradas dentro de un bloque { } de un script global
+// vean las const del mismo bloque ("Can't find variable: faceMat"). Se envuelve la parte del visor en una función.
+function safari(html) {
+  const a = '\nelse{\n// ---------- escena', z = 'requestAnimationFrame(loop);})(last);\n}\n}\n';
+  if (!html.includes(a) || !html.includes(z)) return html;
+  return html.replace(a, '\nelse{(function(){\n// ---------- escena').replace(z, 'requestAnimationFrame(loop);})(last);\n})();}\n}\n');
+}
+
 for (const f of readdirSync(DIR)) {
   if (!f.endsWith('.html') || f === 'lista-clientes.html') continue;
   const ruta = `${DIR}/${f}`;
   let html = readFileSync(ruta, 'utf8');
   if (html.includes(MARCA)) {
-    // páginas ya preparadas: solo asegurar el diagnóstico del visor
-    if (!html.includes('assets/diag.js') && html.includes('<script src="../assets/three.min.js">')) {
-      writeFileSync(ruta, html.replace('<script src="../assets/three.min.js">', '<script src="../assets/diag.js"></script>\n<script src="../assets/three.min.js">'));
-      cambios++; console.log(`${f}: diagnóstico agregado`);
-    }
+    // páginas ya preparadas: solo asegurar el diagnóstico y el arreglo para Safari
+    const antes = html;
+    if (!html.includes('assets/diag.js') && html.includes('<script src="../assets/three.min.js">'))
+      html = html.replace('<script src="../assets/three.min.js">', '<script src="../assets/diag.js"></script>\n<script src="../assets/three.min.js">');
+    html = safari(html);
+    if (html !== antes) { writeFileSync(ruta, html); cambios++; console.log(`${f}: actualizada`); }
     continue;
   }
   if (!html.includes('new THREE.OrbitControls')) continue; // no es una página del visor
@@ -41,6 +50,7 @@ for (const f of readdirSync(DIR)) {
     html = html.replace(main[0], () => `<script${main[1]}>${js}</script>`);
   } else ok = false;
 
+  html = safari(html);
   if (!ok) { console.warn(`${f}: no tiene la estructura esperada, se deja igual`); continue; }
   html = html.replace('<head>', `<head>\n${MARCA}`);
   writeFileSync(ruta, html);
