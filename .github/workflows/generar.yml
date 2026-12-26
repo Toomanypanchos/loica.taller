@@ -3,7 +3,7 @@ name: Generar páginas
 on:
   push:
     branches: [main]
-    paths: ['datos/**', 'index.html', 'proyecto.html', 'scripts/**', '.github/workflows/generar.yml']
+    paths: ['datos/**', 'clientes/**', 'index.html', 'proyecto.html', 'scripts/**', '.github/workflows/generar.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,11 +19,12 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/generar.mjs
+      - run: node scripts/clientes.mjs
       - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html proyecto.html proyectos sitemap.xml
+          git add -A index.html proyecto.html proyectos sitemap.xml clientes
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Páginas generadas desde los datos"
           git pull --rebase origin main
