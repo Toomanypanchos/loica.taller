@@ -13,14 +13,21 @@ for (const f of readdirSync(DIR)) {
   if (!f.endsWith('.html') || f === 'lista-clientes.html') continue;
   const ruta = `${DIR}/${f}`;
   let html = readFileSync(ruta, 'utf8');
-  if (html.includes(MARCA)) continue;
+  if (html.includes(MARCA)) {
+    // páginas ya preparadas: solo asegurar el diagnóstico del visor
+    if (!html.includes('assets/diag.js') && html.includes('<script src="../assets/three.min.js">')) {
+      writeFileSync(ruta, html.replace('<script src="../assets/three.min.js">', '<script src="../assets/diag.js"></script>\n<script src="../assets/three.min.js">'));
+      cambios++; console.log(`${f}: diagnóstico agregado`);
+    }
+    continue;
+  }
   if (!html.includes('new THREE.OrbitControls')) continue; // no es una página del visor
 
   let ok = true;
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   const three = scripts.find((m) => m[1].includes('Three.js Authors'));
   const orbit = scripts.find((m) => m[1].includes('Unlike TrackballControls'));
-  if (three) html = html.replace(three[0], () => '<script src="../assets/three.min.js"></script>');
+  if (three) html = html.replace(three[0], () => '<script src="../assets/diag.js"></script>\n<script src="../assets/three.min.js"></script>');
   if (orbit) html = html.replace(orbit[0], () => '<script src="../assets/OrbitControls.js"></script>\n<script src="../assets/visor-movil.js"></script>');
   else ok = false;
 
